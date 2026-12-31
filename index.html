@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f5f0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%23d9eee6'/%3E%3Ctext x='10' y='29' font-family='Arial' font-size='27' font-weight='700' fill='%23397e68'%3Eb%3C/text%3E%3C/svg%3E" />
+  <title>BioCuerpo — Laboratorio interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="BioCuerpo inicio"><span class="brand-mark">b<span>+</span></span><span>BioCuerpo</span></a>
+      <div class="course-label"><span class="live-dot"></span> LABORATORIO DE ANATOMÍA <span class="course-sep">/</span> NIVEL 01</div>
+      <div class="top-actions"><button class="icon-button" id="soundBtn" aria-label="Activar sonido" title="Sonido"><span>♫</span></button><button class="profile" aria-label="Perfil">AL</button></div>
+    </header>
+
+    <section class="workspace">
+      <section class="stage-card" aria-label="Modelo anatómico interactivo">
+        <div class="stage-head"><div><div class="eyebrow">EXPLORA EL CUERPO</div><h1>Conócete por dentro<span>.</span></h1></div><div class="stage-tools"><span class="adult-tag"><i></i> Modelo adulto · educativo</span><button class="reset-view" id="resetView" title="Restablecer vista">↻ <span>Vista inicial</span></button></div></div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="canvas-grid"></div><div class="ambient-glow"></div>
+          <div class="view-chip"><span class="view-chip-dot"></span> VISTA 3D <span class="view-divider">·</span> ANTERIOR</div>
+          <div class="canvas-hint"><span class="mouse-icon">↔</span> Arrastra para girar <span>·</span> rueda para acercar</div>
+          <div class="model-caption"><span class="caption-line"></span><span>MODELO DIDÁCTICO</span></div>
+          <div id="threeRoot" class="three-root"></div>
+          <div class="loading" id="loading"><span class="loader"></span> Preparando modelo…</div>
+          <div class="anatomy-toast" id="anatomyToast" aria-live="polite"></div>
+          <div class="stage-foot"><span class="stage-foot-icon">✳</span> Explora con respeto: el cuerpo no tiene una única forma.</div>
+        </div>
+        <div class="region-row"><div class="region-label">ZONAS</div><button class="region-pill active" data-region="overview"><span class="pill-dot"></span> Vista general</button><button class="region-pill" data-region="chest">Tórax</button><button class="region-pill" data-region="abdomen">Abdomen</button><button class="region-pill" data-region="pelvis">Pelvis</button><span class="region-note">Selecciona una zona para aprender</span></div>
+      </section>
+
+      <aside class="lesson-card" aria-label="Panel de aprendizaje">
+        <div class="lesson-top"><div class="lesson-tag"><span>✦</span> GUÍA INTERACTIVA</div><button class="more-button" aria-label="Más opciones">···</button></div>
+        <div class="lesson-content" id="lessonContent">
+          <div class="lesson-number">01 <span>/ 04</span></div>
+          <h2 id="lessonTitle">Un cuerpo,<br/>muchos sistemas.</h2>
+          <p class="lesson-intro" id="lessonIntro">Explora las zonas del modelo para descubrir cómo trabajan en equipo. Este modelo representa a una persona adulta y está diseñado para aprender, no para definir un ideal.</p>
+          <div class="learn-card" id="learnCard"><div class="learn-card-head"><span class="learn-icon">◎</span><span id="learnLabel">IDEA CLAVE</span></div><p id="learnText">Los órganos y sistemas se comunican constantemente. El bienestar depende de muchos factores, no de una medida o apariencia.</p></div>
+          <div class="fact-list" id="factList"><div class="fact-row"><span class="fact-check">✓</span><span>El cuerpo cambia a lo largo de la vida.</span></div><div class="fact-row"><span class="fact-check">✓</span><span>La anatomía varía entre personas.</span></div></div>
+        </div>
+        <div class="lesson-footer"><div class="progress-wrap"><div class="progress-meta"><span>PROGRESO</span><b id="progressText">1 de 4 zonas</b></div><div class="progress-track"><i id="progressBar"></i></div></div><button class="next-button" id="nextBtn">Siguiente <span>→</span></button></div>
+      </aside>
+    </section>
+
+    <section class="bottom-row">
+      <article class="cycle-card">
+        <div class="cycle-intro"><span class="cycle-icon">◷</span><div><div class="eyebrow">SIMULADOR DE CICLO</div><h3>Un ciclo no es un reloj.</h3></div><button class="info-button" title="Información">i</button></div>
+        <div class="cycle-slider-wrap"><div class="cycle-phases"><span>MENSTRUACIÓN</span><span>FASE FOLICULAR</span><span>OVULACIÓN</span><span>FASE LÚTEA</span></div><div class="slider-holder"><input id="cycleSlider" type="range" min="1" max="28" value="8" aria-label="Día simulado del ciclo"/><div class="slider-progress" id="sliderProgress"></div><span class="slider-thumb" id="sliderThumb"></span><div class="phase-markers"><i></i><i></i><i></i><i></i></div></div><div class="cycle-bottom"><span id="dayLabel">DÍA 8 <b>· FASE FOLICULAR</b></span><span class="cycle-caveat">Ejemplo orientativo · cada experiencia es distinta</span></div></div>
+        <div class="hormone-box"><div class="hormone-label">CAMBIOS HORMONALES <span>SIMULACIÓN</span></div><svg viewBox="0 0 170 56" preserveAspectRatio="none" aria-label="Curva hormonal orientativa"><path class="hormone-area" d="M0 47 C20 45 24 30 43 29 S63 38 78 35 S93 10 110 8 S125 30 139 33 S158 41 170 44 L170 56 L0 56Z"/><path class="hormone-line" d="M0 47 C20 45 24 30 43 29 S63 38 78 35 S93 10 110 8 S125 30 139 33 S158 41 170 44"/><circle id="curveDot" cx="45" cy="29" r="3"/></svg><div class="hormone-legend"><span><i class="estrogen-dot"></i> Estrógeno</span><span><i class="prog-dot"></i> Progesterona</span></div></div>
+      </article>
+      <article class="mission-card"><div class="mission-icon">✳</div><div class="mission-text"><div class="eyebrow">RETO DE APRENDIZAJE</div><h3>¿Lista para comprobar lo aprendido?</h3><p>Responde 3 preguntas rápidas sobre anatomía y salud.</p></div><button id="quizBtn" class="quiz-button">Iniciar reto <span>↗</span></button></article>
+    </section>
+    <footer class="disclaimer"><span><strong>Modelo adulto educativo y no explícito.</strong> BioCuerpo muestra esquemas anatómicos didácticos y no sustituye la orientación de profesionales de salud. Ante síntomas, dudas o cambios personales, consulta a un profesional.</span><span>DISEÑADO PARA APRENDER · CON RESPETO</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="quizModal" aria-hidden="true"><section class="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><button class="modal-close" id="closeQuiz" aria-label="Cerrar">×</button><div class="quiz-kicker">RETO DE APRENDIZAJE <span id="quizCounter">01 / 03</span></div><div class="quiz-progress"><i id="quizProgress"></i></div><h2 id="quizTitle">¿Cuál afirmación es correcta?</h2><p id="quizQuestion">Elige la respuesta que mejor describe el cuerpo humano.</p><div class="quiz-options" id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback"></div><button class="quiz-next" id="quizNext" disabled>Comprobar respuesta <span>→</span></button></section></div>
+  <div class="sr-only" id="announcement" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
